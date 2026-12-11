@@ -15,7 +15,14 @@ Saffron/jasmine over an amberwood-fir balsam spine. Buy predilutions from a perf
 Macerate 14 days cool/dark, rolling daily; test days 7/14. Settled when saffron's edge softens into sweet amber, no crystals/separation (warm in hands if crystals form).
 Patch-test inner elbow 24h. Wear 1-2 rolls on pulse points, don't rub; reapply after 4-6h. Store upright cool/dark; use within 6 months."""
 
+
+def validate(text):
+    if not 1 <= len(text) <= 1000 or not text.strip():
+        raise ValueError("entry outside 1-1000 character gate")
+    return text
+
 def main():
+    validate(ENTRY)
     out = Path(os.environ.get("OUTPUT_DIR", "/output")) / "entry.txt"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(ENTRY, encoding="utf-8")
